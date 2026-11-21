@@ -107,12 +107,23 @@
       <div class="t">${esc(v.title)}</div><div class="c"><i style="background:${esc(ch.cor)}"></i>${esc(ch.name)}</div></a>`;
   }
   let tema = 'tudo';
+  // Os vídeos da última curadoria aparecem logo no início, sem abrir canais antigos.
+  // Canais sem auditoria de áudio continuam desligados por segurança.
+  function newestHTML() {
+    const recent = videos().filter((v) => v.addedOn).sort((a, b) => String(b.addedOn).localeCompare(String(a.addedOn)));
+    const on = new Set(channelsOn());
+    const hidden = catalog.videos.filter((v) => v.addedOn && pending(v.ch) && !on.has(v.ch)).length;
+    const row = recent.length ? `<section class="row"><div class="row-head"><h2>Novidades · ${recent.length} vídeos</h2><span class="muted">Adicionados recentemente</span></div><div class="rail">${recent.map(card).join('')}</div></section>` : '';
+    const note = hidden ? `<p class="muted" style="margin:10px 12px 18px;font-size:13px">Existem mais ${hidden} vídeos novos em canais por confirmar. Um adulto pode rever e ativar esses canais na <a href="#pais">Área dos pais</a>, depois de confirmar o áudio em português europeu.</p>` : '';
+    return row + note;
+  }
   function home() {
     const all = videos();
     const recent = watch.recent.map((id) => all.find((v) => v.id === id)).filter(Boolean).slice(0, 10);
     const chs = channelsOn().filter((k) => tema === 'tudo' || catalog.channels[k].tema === tema);
-    return `<div style="text-align:center;padding:8px 12px;font-size:12px;font-weight:800;opacity:.8" aria-label="Versão do BLOCKTIDE TV">BLOCKTIDE TV · v0.5.4 · catálogo ${esc(catalog.version || 'desconhecido')}</div><div class="chips">${Object.entries(TEMAS).map(([k, n]) => `<button class="tchip ${k === tema ? 'on' : ''}" data-tema="${k}">${n}</button>`).join('')}</div>
-      ${tema === 'tudo' && shortsList().length ? `<section class="row"><div class="row-head"><h2><span class="dot" style="background:var(--red)"></span>Shorts</h2><a href="#shorts">Ver Shorts</a></div>
+    return `<div style="text-align:center;padding:8px 12px;font-size:12px;font-weight:800;opacity:.8" aria-label="Versão do BLOCKTIDE TV">BLOCKTIDE TV · v0.5.5 · catálogo ${esc(catalog.version || 'desconhecido')}</div><div class="chips">${Object.entries(TEMAS).map(([k, n]) => `<button class="tchip ${k === tema ? 'on' : ''}" data-tema="${k}">${n}</button>`).join('')}</div>
+      ${tema === 'tudo' ? newestHTML() : ''}
+       ${tema === 'tudo' && shortsList().length ? `<section class="row"><div class="row-head"><h2><span class="dot" style="background:var(--red)"></span>Shorts</h2><a href="#shorts">Ver Shorts</a></div>
         <div class="rail shorts-rail">${shortsList().slice(0, 30).map((v) => `<a class="card scard" href="#shorts-${esc(v.id)}"><div class="thumb vert"><img loading="lazy" src="${thumb(v.id)}" alt=""><span class="dur">${esc(v.dur || '')}</span></div><div class="t">${esc(v.title)}</div></a>`).join('')}</div></section>` : ''}
       ${recent.length && tema === 'tudo' ? `<section class="row"><div class="row-head"><h2>Continuar a ver</h2></div><div class="rail">${recent.map(card).join('')}</div></section>` : ''}
       ${chs.map((k) => {
@@ -421,7 +432,7 @@
         <div class="field"><div>Sair da área dos pais</div><button class="btn" id="lock">Bloquear</button></div>
         <div class="field"><div>Apagar dados deste aparelho<div class="d">PIN, limites, histórico e vídeos acrescentados.</div></div><button class="btn danger" id="wipe">Apagar</button></div>
       </div>
-      <p class="muted" style="font-size:12px;font-weight:700;text-align:center">BLOCKTIDE TV · versão 0.5.4 · catálogo ${esc(catalog.version || 'desconhecido')} · ${catalog.videos.length} vídeos (${videos().filter((v) => v.ch !== 'pais').length} disponíveis com os filtros atuais) · © 2026 Igor Serrano.</p>`;
+      <p class="muted" style="font-size:12px;font-weight:700;text-align:center">BLOCKTIDE TV · versão 0.5.5 · catálogo ${esc(catalog.version || 'desconhecido')} · ${catalog.videos.length} vídeos (${videos().filter((v) => v.ch !== 'pais').length} disponíveis com os filtros atuais) · © 2026 Igor Serrano.</p>`;
   }
   function bindParents() {
     if (Date.now() > unlockedUntil) { bindGate(); return; }
@@ -504,7 +515,7 @@
     get diagnostics() {
       const visible = videos();
       return {
-        appVersion: '0.5.4',
+        appVersion: '0.5.5',
         catalogVersion: catalog.version || 'desconhecida',
         totalVideos: catalog.videos.length,
         visibleVideos: visible.length,

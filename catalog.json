@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-21-curadoria-2",
+  "version": "2026-11-21-curadoria-3",
   "note": "Catálogo infantil com exclusão de fontes brasileiras declaradas. Canais pendentes ficam desativados por defeito. Idioma e origem reais carecem de auditoria humana; não se assume verificação de áudio.",
   "channels": {
     "zigzag": {
@@ -452,7 +452,8 @@
       "dur": "",
       "lang": "pt-PT",
       "originCountry": "PT",
-      "review": "canal_oficial_audio_nao_auditado"
+      "review": "canal_oficial_audio_nao_auditado",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "XFVOxjBcPcI",
@@ -461,7 +462,8 @@
       "dur": "",
       "lang": "pt-PT",
       "originCountry": "PT",
-      "review": "canal_oficial_audio_nao_auditado"
+      "review": "canal_oficial_audio_nao_auditado",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "iz_ZoqJu1EE",
@@ -470,7 +472,8 @@
       "dur": "",
       "lang": "pt-PT",
       "originCountry": "PT",
-      "review": "canal_oficial_audio_nao_auditado"
+      "review": "canal_oficial_audio_nao_auditado",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "i3FN3D0t1fQ",
@@ -479,7 +482,8 @@
       "dur": "",
       "lang": "pt-PT",
       "originCountry": "PT",
-      "review": "canal_oficial_audio_nao_auditado"
+      "review": "canal_oficial_audio_nao_auditado",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "wyAZIk_Rc34",
@@ -488,7 +492,8 @@
       "dur": "",
       "lang": "pt-PT",
       "originCountry": "PT",
-      "review": "canal_oficial_audio_nao_auditado"
+      "review": "canal_oficial_audio_nao_auditado",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "ybN2N_hAf1M",
@@ -497,7 +502,8 @@
       "dur": "",
       "lang": "pt-PT",
       "originCountry": "PT",
-      "review": "canal_oficial_audio_nao_auditado"
+      "review": "canal_oficial_audio_nao_auditado",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "CeujGNFkyIE",
@@ -506,7 +512,8 @@
       "dur": "",
       "lang": "pt-PT",
       "originCountry": "PT",
-      "review": "canal_oficial_audio_nao_auditado"
+      "review": "canal_oficial_audio_nao_auditado",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "haWFbLcv8bI",
@@ -515,7 +522,8 @@
       "dur": "",
       "market": "PT",
       "languageClaim": "pt-PT",
-      "review": "pendente_audio"
+      "review": "pendente_audio",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "fYR6sk7B_i4",
@@ -524,7 +532,8 @@
       "dur": "",
       "market": "PT",
       "languageClaim": "pt-PT",
-      "review": "pendente_audio"
+      "review": "pendente_audio",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "jjIXoM3R4tY",
@@ -533,7 +542,8 @@
       "dur": "",
       "market": "PT",
       "languageClaim": "pt-PT",
-      "review": "pendente_audio"
+      "review": "pendente_audio",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "HJrColxATYc",
@@ -542,7 +552,8 @@
       "dur": "",
       "market": "PT",
       "languageClaim": "pt-PT",
-      "review": "pendente_audio"
+      "review": "pendente_audio",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "J80uYgv-MgY",
@@ -551,7 +562,8 @@
       "dur": "",
       "market": "PT",
       "languageClaim": "pt-PT",
-      "review": "pendente_audio"
+      "review": "pendente_audio",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "o79QGeUq7xk",
@@ -560,7 +572,8 @@
       "dur": "",
       "market": "PT",
       "languageClaim": "pt-PT",
-      "review": "pendente_audio"
+      "review": "pendente_audio",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "ocupe2uTeFc",
@@ -569,7 +582,8 @@
       "dur": "",
       "market": "PT",
       "languageClaim": "pt-PT",
-      "review": "pendente_audio"
+      "review": "pendente_audio",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "LexD1YB1eVo",
@@ -577,7 +591,8 @@
       "title": "Os Lemingues Bebés | A Beleza do Ritmo",
       "dur": "",
       "market": "PT",
-      "review": "pendente_audio"
+      "review": "pendente_audio",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "InQPfmXwVhk",
@@ -585,7 +600,8 @@
       "title": "Os Lemingues Bebés | Lemingues Voadores Brilhantes",
       "dur": "",
       "market": "PT",
-      "review": "pendente_audio"
+      "review": "pendente_audio",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "yRFahD9rypI",
@@ -593,7 +609,8 @@
       "title": "Os Lemingues Bebés | Cuidar das Plantas",
       "dur": "",
       "market": "PT",
-      "review": "pendente_audio"
+      "review": "pendente_audio",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "votm8qcqE0U",
@@ -601,7 +618,8 @@
       "title": "Grizzy e os Lemingues | À Busca de Batalhas",
       "dur": "",
       "market": "PT",
-      "review": "pendente_audio"
+      "review": "pendente_audio",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "q0VVStW04KE",
@@ -609,7 +627,8 @@
       "title": "Os Lemingues Bebés | À Procura de um Adversário",
       "dur": "",
       "market": "PT",
-      "review": "pendente_audio"
+      "review": "pendente_audio",
+      "addedOn": "2026-11-21"
     },
     {
       "id": "6q9HXwC24o4",
@@ -619,7 +638,8 @@
       "lang": "pt-PT",
       "originCountry": "PT",
       "review": "fonte_oficial_letra_pt_audio_nao_auditado",
-      "source": "https://www.youtube.com/watch?v=6q9HXwC24o4"
+      "source": "https://www.youtube.com/watch?v=6q9HXwC24o4",
+      "addedOn": "2026-11-21"
     }
   ],
   "shorts_rule": "Shorts verdadeiros: vídeos verticais do separador «Shorts» do canal, até 3 minutos, incorporação permitida (verificado com oEmbed em 2026-11-17). Só conteúdo infantil; nunca português do Brasil. Shorts internacionais: só canais infantis oficiais de fora do Brasil (inglês, espanhol de Espanha, francês ou sem diálogo), verificados como verticais, até 3 minutos e incorporáveis; nunca PT-BR.",

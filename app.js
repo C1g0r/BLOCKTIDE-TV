@@ -20,6 +20,13 @@
   const DEF = { disabled: [], enabled: [], shortsOn: true, shortsOtherLangs: true, dailyMin: 0, bedtime: { on: false, from: '21:00', to: '07:30' }, added: [], pin: null };
   let settings = { ...DEF, ...load('btv.settings', {}) };
   if (!Array.isArray(settings.enabled)) settings.enabled = [];
+  // v0.5.6: estes dois canais PT são ligados por defeito, também em instalações existentes.
+  // O adulto continua a poder desligá-los individualmente; a migração só corre uma vez.
+  if (!load('btv.pendingDefaults056', false)) {
+    settings.enabled = [...new Set([...settings.enabled, 'mega', 'cartoonito'])];
+    save('btv.settings', settings);
+    save('btv.pendingDefaults056', true);
+  }
   const saveSettings = () => save('btv.settings', settings);
   let watch = load('btv.watch', { days: {}, channels: {}, recent: [] });
   const saveWatch = () => save('btv.watch', watch);
@@ -27,7 +34,7 @@
   const secsToday = () => (watch.days[today()] || {}).sec || 0;
 
   let catalog = { channels: {}, videos: [] };
-  // Canais verificados: ligados até os pais os desligarem. Canais «por confirmar»: desligados até os pais os ligarem.
+  // Canais verificados ligados; os candidatos MEGA e Cartoonito são ativados por defeito na v0.5.6.
   const pending = (k) => (catalog.channels[k] || {}).status === 'pendente';
   const intl = (k) => (catalog.channels[k] || {}).status === 'internacional';
   // O filtro bloqueia metadados de origem brasileira; não substitui auditoria de áudio e proveniência.
@@ -108,7 +115,7 @@
   }
   let tema = 'tudo';
   // Os vídeos da última curadoria aparecem logo no início, sem abrir canais antigos.
-  // Canais sem auditoria de áudio continuam desligados por segurança.
+  // A ativação dos canais candidatos não equivale a auditoria do áudio.
   function newestHTML() {
     const recent = videos().filter((v) => v.addedOn).sort((a, b) => String(b.addedOn).localeCompare(String(a.addedOn)));
     const on = new Set(channelsOn());
@@ -121,7 +128,7 @@
     const all = videos();
     const recent = watch.recent.map((id) => all.find((v) => v.id === id)).filter(Boolean).slice(0, 10);
     const chs = channelsOn().filter((k) => tema === 'tudo' || catalog.channels[k].tema === tema);
-    return `<div style="text-align:center;padding:8px 12px;font-size:12px;font-weight:800;opacity:.8" aria-label="Versão do BLOCKTIDE TV">BLOCKTIDE TV · v0.5.5 · catálogo ${esc(catalog.version || 'desconhecido')}</div><div class="chips">${Object.entries(TEMAS).map(([k, n]) => `<button class="tchip ${k === tema ? 'on' : ''}" data-tema="${k}">${n}</button>`).join('')}</div>
+    return `<div style="text-align:center;padding:8px 12px;font-size:12px;font-weight:800;opacity:.8" aria-label="Versão do BLOCKTIDE TV">BLOCKTIDE TV · v0.5.6 · catálogo ${esc(catalog.version || 'desconhecido')}</div><div class="chips">${Object.entries(TEMAS).map(([k, n]) => `<button class="tchip ${k === tema ? 'on' : ''}" data-tema="${k}">${n}</button>`).join('')}</div>
       ${tema === 'tudo' ? newestHTML() : ''}
        ${tema === 'tudo' && shortsList().length ? `<section class="row"><div class="row-head"><h2><span class="dot" style="background:var(--red)"></span>Shorts</h2><a href="#shorts">Ver Shorts</a></div>
         <div class="rail shorts-rail">${shortsList().slice(0, 30).map((v) => `<a class="card scard" href="#shorts-${esc(v.id)}"><div class="thumb vert"><img loading="lazy" src="${thumb(v.id)}" alt=""><span class="dur">${esc(v.dur || '')}</span></div><div class="t">${esc(v.title)}</div></a>`).join('')}</div></section>` : ''}
@@ -417,7 +424,7 @@
           <div class="d">${n} Shorts${c.nota ? ` · ${esc(c.nota)}` : ''}</div></div>
           ${seg('ch:' + k, [['on', 'Ligado'], ['off', 'Desligado']], settings.disabled.includes(k) ? 'off' : 'on')}</div>`; }).join('')}
       </div>
-      <div class="panel"><h2>Canais por confirmar</h2><p class="muted" style="font-weight:800;margin:6px 0 0">Canais com identidade confirmada que se apresentam em português de Portugal, mas cujo áudio ainda não foi verificado. Ficam desligados por defeito: confirme a proveniência e o áudio de cada vídeo antes de ativar o canal.</p>
+      <div class="panel"><h2>Canais por confirmar</h2><p class="muted" style="font-weight:800;margin:6px 0 0">Canais com identidade confirmada que se apresentam em português de Portugal, mas cujo áudio ainda não foi verificado. Os canais MEGA e Cartoonito estão ligados por defeito a pedido do responsável, embora o áudio ainda não tenha sido auditado. Confirme o português europeu e desligue qualquer canal inadequado.</p>
         ${Object.entries(catalog.channels).filter(([k]) => pending(k)).map(([k, c]) => { const n = catalog.videos.filter((v) => v.ch === k).length; return `<div class="field"><div><span class="dot" style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${esc(c.cor)};margin-right:7px"></span><b>${esc(c.name)}</b>
           <div class="d">${n ? `${n} vídeo${n > 1 ? 's' : ''}` : 'Ainda sem vídeos no catálogo'} · ${esc(TEMAS[c.tema] || '')}${c.nota ? ` · ${esc(c.nota)}` : ''} · <a href="https://www.youtube.com/channel/${esc(c.id)}" target="_blank" rel="noopener">abrir no YouTube</a></div></div>
           ${seg('pch:' + k, [['on', 'Ligado'], ['off', 'Desligado']], settings.enabled.includes(k) ? 'on' : 'off')}</div>`; }).join('')}
@@ -432,7 +439,7 @@
         <div class="field"><div>Sair da área dos pais</div><button class="btn" id="lock">Bloquear</button></div>
         <div class="field"><div>Apagar dados deste aparelho<div class="d">PIN, limites, histórico e vídeos acrescentados.</div></div><button class="btn danger" id="wipe">Apagar</button></div>
       </div>
-      <p class="muted" style="font-size:12px;font-weight:700;text-align:center">BLOCKTIDE TV · versão 0.5.5 · catálogo ${esc(catalog.version || 'desconhecido')} · ${catalog.videos.length} vídeos (${videos().filter((v) => v.ch !== 'pais').length} disponíveis com os filtros atuais) · © 2026 Igor Serrano.</p>`;
+      <p class="muted" style="font-size:12px;font-weight:700;text-align:center">BLOCKTIDE TV · versão 0.5.6 · catálogo ${esc(catalog.version || 'desconhecido')} · ${catalog.videos.length} vídeos (${videos().filter((v) => v.ch !== 'pais').length} disponíveis com os filtros atuais) · © 2026 Igor Serrano.</p>`;
   }
   function bindParents() {
     if (Date.now() > unlockedUntil) { bindGate(); return; }
@@ -515,7 +522,7 @@
     get diagnostics() {
       const visible = videos();
       return {
-        appVersion: '0.5.5',
+        appVersion: '0.5.6',
         catalogVersion: catalog.version || 'desconhecida',
         totalVideos: catalog.videos.length,
         visibleVideos: visible.length,
